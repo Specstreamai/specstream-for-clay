@@ -1,0 +1,43 @@
+{
+  "name": "SpecStream Exclusive Live Signal Feeds for Clay",
+  "description": "Live datasets Clay and BuiltWith lack. Pull rows via /v1/data/lists/rows or import weekly CSV and JSON diff feeds into Clay tables.",
+  "api_pull_template": {
+    "method": "GET",
+    "endpoint": "https://api.specstream.ai/v1/data/lists/rows?page={{List Path}}&limit=100&max_cents=500",
+    "headers": {
+      "Authorization": "Bearer {{YOUR_SPECSTREAM_API_KEY}}"
+    }
+  },
+  "datasets": [
+    {
+      "name": "6,812 SaaS Trust-Center Subprocessor Churn Diffs",
+      "url": "https://specstream.ai/v1/data/subprocessors/feeds",
+      "delivery": ["API", "Weekly CSV/JSON diff feed", "Clay Webhook / CSV import"]
+    },
+    {
+      "name": "12,000+ Freshly SEC Form D Funded Startups",
+      "url": "https://specstream.ai/v1/data/form-d/feeds",
+      "delivery": ["API", "Weekly CSV/JSON feed", "Clay Webhook / CSV import"]
+    },
+    {
+      "name": "77,000+ Commercial Building Permits",
+      "url": "https://specstream.ai/v1/data/permits/feeds",
+      "delivery": ["API", "Weekly CSV/JSON feed", "Clay Webhook / CSV import"]
+    },
+    {
+      "name": "166,000+ Enterprise Ecommerce Stores",
+      "url": "https://specstream.ai/data/stores",
+      "delivery": ["API", "Ready-List rows", "Clay CSV import"]
+    },
+    {
+      "name": "182,000+ H-1B Visa Sponsors",
+      "url": "https://specstream.ai/tools/h1b-employer-lookup",
+      "delivery": ["API", "Ready-List rows", "Clay CSV import"]
+    },
+    {
+      "name": "177,000+ OSHA Inspection & Penalty Signals",
+      "url": "https://specstream.ai/data",
+      "delivery": ["API", "Ready-List rows", "Clay CSV import"]
+    }
+  ]
+}

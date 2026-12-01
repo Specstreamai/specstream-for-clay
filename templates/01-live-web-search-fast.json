@@ -1,0 +1,40 @@
+{
+  "name": "SpecStream Live Web Search & Company Research (Fast Tier)",
+  "description": "Clay HTTP API column template for live web search at $1 per 1,000 calls (50x cheaper than Claygent).",
+  "pricing": "$1 per 1,000 calls (speed=fast). Default tier ($5 per 1,000 calls) returns a direct synthesized answer.",
+  "clay_http_api_config": {
+    "method": "POST",
+    "endpoint": "https://api.specstream.ai/v1/web-search",
+    "headers": {
+      "Authorization": "Bearer {{YOUR_SPECSTREAM_API_KEY}}",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "q": "{{Company Name}} {{Company Domain}} pricing enterprise customers funding",
+      "speed": "fast",
+      "num": 5,
+      "compact": true,
+      "source_max_chars": 2500
+    }
+  },
+  "clay_response_fields": [
+    "data.sources[0].title",
+    "data.sources[0].url",
+    "data.sources[0].snippet",
+    "data.price_usd"
+  ],
+  "default_tier_variant": {
+    "notes": "For a direct synthesized answer with source URL, use speed=default and passages=true ($5 per 1,000 calls).",
+    "body": {
+      "q": "{{Company Name}} {{Company Domain}} pricing enterprise customers funding",
+      "speed": "default",
+      "passages": true,
+      "num": 5
+    },
+    "clay_response_fields": [
+      "data.answer.value",
+      "data.answer.page",
+      "data.price_usd"
+    ]
+  }
+}

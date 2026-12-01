@@ -10,7 +10,7 @@
   },
   "datasets": [
     {
-      "name": "6,812 SaaS Trust-Center Subprocessor Churn Diffs",
+      "name": "SaaS Trust-Center Subprocessor Churn Diffs",
       "url": "https://specstream.ai/v1/data/subprocessors/feeds",
       "delivery": ["API", "Weekly CSV/JSON diff feed", "Clay Webhook / CSV import"]
     },

@@ -1,6 +1,6 @@
 {
   "name": "SpecStream Live SaaS AI & Subprocessor Stack Enrichment",
-  "description": "Discover and extract a company's trust center and subprocessor list per row, or pull verified vendor customer lists from SpecStream's 6,812 trust center graph.",
+  "description": "Discover and extract a company's trust center and subprocessor list per row, or pull verified vendor customer lists from SpecStream's live trust center graph.",
   "workflows": {
     "per_row_company_trust_center_discovery": {
       "step_1_discover_trust_center": {
@@ -45,7 +45,7 @@
       }
     },
     "direct_ready_list_pull_by_vendor": {
-      "notes": "Pull companies using a specific tracked vendor directly from SpecStream's 6,812 trust center graph.",
+      "notes": "Pull companies using a specific tracked vendor directly from SpecStream's live trust center graph.",
       "method": "GET",
       "endpoint": "https://api.specstream.ai/v1/data/lists/rows?page=/data/subprocessors/vendor/openai&limit=100&max_cents=500",
       "headers": {

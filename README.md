@@ -37,7 +37,7 @@ SpecStream ranks **#1 across 15 public web-search and extraction benchmarks** ([
 |---|---|---|
 | [`templates/01-live-web-search-fast.json`](./templates/01-live-web-search-fast.json) | Live web search and company research ($1/1K fast, $5/1K default with direct answer) | `POST /v1/web-search` |
 | [`templates/02-structured-page-extract.json`](./templates/02-structured-page-extract.json) | Clean markdown and targeted passage extraction ($0.80/1K pages) | `POST /v1/extract` |
-| [`templates/03-subprocessor-ai-stack-enrichment.json`](./templates/03-subprocessor-ai-stack-enrichment.json) | Live SaaS AI and subprocessor stack enrichment from 6,812 trust centers | `POST /v1/web-search`, `POST /v1/extract`, `GET /v1/data/lists/rows` |
+| [`templates/03-subprocessor-ai-stack-enrichment.json`](./templates/03-subprocessor-ai-stack-enrichment.json) | Live SaaS AI and subprocessor stack enrichment from the [live directory of SaaS trust centers](https://specstream.ai/subprocessors) | `POST /v1/web-search`, `POST /v1/extract`, `GET /v1/data/lists/rows` |
 | [`templates/04-batch-search-and-cse-dropin.json`](./templates/04-batch-search-and-cse-dropin.json) | Multi-query batch enrichment and drop-in endpoints for Google CSE, Exa, Tavily, Firecrawl, Serper, and Apify | `POST /v1/web-search/batch`, `GET /customsearch/v1` |
 | [`templates/05-exclusive-signal-feeds.json`](./templates/05-exclusive-signal-feeds.json) | Exclusive live datasets Clay and BuiltWith lack (Subprocessor diffs, SEC Form D, Building Permits, Ecommerce Stores, H-1B, OSHA) | `GET /v1/data/lists/rows` and weekly CSV/JSON feeds |
 
@@ -50,6 +50,13 @@ Quickstart bash examples are in [`examples/clay-http-api-quickstart.sh`](./examp
 * **Growth ($199/mo or $1,990/yr):** 199,000 fast searches, 25,000 ready-list rows/mo, 2,000 RPM. [Monthly Checkout](https://specstream.ai/v1/billing/credit-plans/checkout?plan=growth)
 * **Scale / Agency Pack ($499/mo or $4,990/yr with 2 months free):** 499,000 fast searches or 623,750 extracted pages, 100,000 ready-list rows/mo, 5,000 RPM, 50 members. [Monthly Checkout](https://specstream.ai/v1/billing/credit-plans/checkout?plan=scale) | [Annual Checkout](https://specstream.ai/v1/billing/credit-plans/checkout?plan=scale&interval=year)
 * **Agency Partner Referral Program (30% recurring share for 12 months):** [specstream.ai/pricing](https://specstream.ai/pricing)
+
+## More live tools and data
+
+* **Google Custom Search migrator:** [specstream.ai/tools/google-cse-migrator](https://specstream.ai/tools/google-cse-migrator), with 15 stack guides at [specstream.ai/migrate/google-cse](https://specstream.ai/migrate/google-cse)
+* **Comparison pages:** [specstream.ai/vs](https://specstream.ai/vs)
+* **Subprocessor directory:** [specstream.ai/subprocessors](https://specstream.ai/subprocessors)
+* **Benchmarks:** [specstream.ai/benchmarks](https://specstream.ai/benchmarks)
 
 ## License
 

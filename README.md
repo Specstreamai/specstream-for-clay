@@ -113,6 +113,20 @@ bash examples/clay-http-api-quickstart.sh acme.com "Acme"
 * Full API reference for agents: [specstream.ai/agents.md](https://specstream.ai/agents.md)
 * Drop in routes for Exa, Tavily, Serper, SerpApi, Firecrawl and Google Custom Search: change the base address and the key, keep your code.
 
+## Free tools and the MCP server
+
+In the browser, no signup:
+
+* [Token tax calculator](https://specstream.ai/tools/token-tax-calculator): how many tokens a search reply puts in front of your model, and what that costs. Measured script and results: [web-search-api-benchmarks/token-tax](https://github.com/Specstreamai/web-search-api-benchmarks/tree/main/token-tax).
+* [Backlink checker](https://specstream.ai/tools/backlink-checker): authority, rank, referring domains and anchors for any domain.
+* [Domain profile, stripe.com](https://specstream.ai/data/domain/stripe.com): the public page for one domain, with its authority, referring domains, rank and top backlinks.
+* [DORA subprocessor check](https://specstream.ai/tools/dora-subprocessor-check): a SaaS vendor's subprocessors with their LEIs, as Register of Information rows.
+* [Google CSE migrator](https://specstream.ai/tools/google-cse-migrator): run a Custom Search query on the drop in endpoint in the browser.
+
+For agents:
+
+* MCP server: `https://api.specstream.ai/mcp` (Streamable HTTP, Bearer key or OAuth) gives an agent the same calls. Setup for each client: [specstream.ai/docs/mcp](https://specstream.ai/docs/mcp).
+
 ## License
 
 MIT. Copyright (c) 2026 SpecStream SAS. See [`LICENSE`](./LICENSE).

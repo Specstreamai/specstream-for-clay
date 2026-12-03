@@ -1,5 +1,7 @@
 # SpecStream for Clay
 
+[![SpecStream Authority](https://api.specstream.ai/v1/badge/authority?domain=specstream.ai)](https://specstream.ai/tools/backlink-checker?domain=specstream.ai)
+
 Five HTTP API columns that put SpecStream, the live web data engine, inside any Clay table: live web search, clean page text, domain authority and referring domains, SaaS sub-processors with GLEIF LEI, and a cited research brief per account. Every value comes back with the page it was read from.
 
 Copy a template, paste your key, run the column.

@@ -1,63 +1,116 @@
-# SpecStream: The live web data engine.
+# SpecStream for Clay
 
-One platform to build, search, extract, enrich, map, and monitor data across the entire web.
+Five HTTP API columns that put SpecStream, the live web data engine, inside any Clay table: live web search, clean page text, domain authority and referring domains, SaaS sub-processors with GLEIF LEI, and a cited research brief per account. Every value comes back with the page it was read from.
 
-This repository contains copy-paste Clay HTTP API column templates, quickstart scripts, and live signal feed endpoints for running SpecStream inside Clay at 50x lower cost than Claygent.
+Copy a template, paste your key, run the column.
 
-## Pricing Comparison
+## What it costs
 
-| Provider / Endpoint | Cost per 1,000 Calls / Rows | Notes |
-|---|---|---|
-| **SpecStream `/v1/web-search` (fast)** | **$1.00** | 50x cheaper than Claygent, up to 10 results, source URL and read time on every value |
-| **SpecStream `/v1/extract`** | **$0.80** | Clean markdown and targeted passages; empty pages are not charged |
-| **SpecStream `/v1/web-search` (default)** | **$5.00** | Direct synthesized `data.answer.value` and `data.answer.page` |
-| **Claygent (typical Clay run)** | ~$50.00 | ~$0.05 per row across search and scrape steps |
-| **Exa / Firecrawl / BuiltWith** | $5.00 to $499+/mo | Developer primitives or static databases without live trust center and permit diffs |
+| Clay column | SpecStream route | SpecStream price | Same job elsewhere |
+|---|---|---|---|
+| Live web search | `GET /v1/web-search?speed=fast` | **$1 per 1,000 searches** | Exa $4 (`lite`) to $7 (`auto`), Tavily $8 per 1,000 basic searches |
+| Page text as Markdown | `POST /v1/extract` | **$0.80 per 1,000 pages** | Exa contents and Parallel extract $1 per 1,000 |
+| Domain authority | `GET /v1/authority` | **$0.50 per 1,000 calls** of up to 10 domains | SEO suite subscriptions |
+| Referring domains | `GET /v1/backlinks` | **$4 per 1,000 calls** | SEO suite subscriptions |
+| Sub-processors with LEI | `GET /v1/data/dora/subprocessors` | **$0.05 per lookup** | Manual trust center reading |
+| Cited account brief | `POST /v1/research` | **$0.10 per quick report** | A Claygent prompt chain per row |
 
-## Benchmarks
+Rival prices are from their public pricing pages as listed on [specstream.ai/vs](https://specstream.ai/vs). A search returns up to 10 results. A page that gives no text and a domain with no tracked sub-processor list are not charged.
 
-SpecStream ranks **#1 across 15 public web-search and extraction benchmarks** ([specstream.ai/benchmarks](https://specstream.ai/benchmarks)):
+New accounts get **$2 of credit on sign-up, no card**: [specstream.ai/signup](https://specstream.ai/signup?utm_source=github&utm_campaign=specstream-for-clay). That is 2,000 fast searches, 2,500 pages or 4,000 authority calls.
 
-* **TRACE Extract v6:** 88.51% across 2,527 URLs
-* **WideSearch:** 64.0 single-trial item F1 across all 200 tasks
-* **SimpleQA Verified:** 99
-* **Seal-0:** 66.7%
-* **scrapingbench:** 40/40
+## Set up once (two minutes)
 
-## How to Use in Clay (4 Steps)
+1. Sign up and create an API key in [Agents & API](https://specstream.ai/workspace/keys). Give it **Authorize paid work** and a spending limit.
+2. In Clay, open a table, click **Add enrichment**, search **HTTP API**, then **Select header account** and **+ Add account**.
+3. Add the header `Authorization` with the value `Bearer YOUR_SPECSTREAM_API_KEY` and `Content-Type` with `application/json`. Name the account SpecStream and save. Every HTTP API column can now use it.
 
-1. Open your Clay table and click **Add Enrichment** then **HTTP API**.
-2. Open any JSON file in [`templates/`](./templates/) and copy its **Method**, **Endpoint**, **Headers**, and **Body** into the Clay HTTP API drawer.
-3. Replace `{{YOUR_SPECSTREAM_API_KEY}}` with your key from [specstream.ai/workspace/signup](https://specstream.ai/workspace/signup) ($2 free credit on sign-up, no card required).
-4. Map your Clay column variables (such as `{{Company Name}}` and `{{Company Domain}}`), run the column, and extract the listed response paths (such as `data.sources[0].url` or `data.results[0].text`) into new columns.
+## The five columns
 
-## Templates Included
+Each file in [`templates/`](./templates/) gives the Method, Endpoint, Headers, Query string or Body, and the field paths to return. `{{Company Domain}}` means insert that Clay column: type `/` in the field and pick it.
 
-| File | Use Case | Endpoint |
-|---|---|---|
-| [`templates/01-live-web-search-fast.json`](./templates/01-live-web-search-fast.json) | Live web search and company research ($1/1K fast, $5/1K default with direct answer) | `POST /v1/web-search` |
-| [`templates/02-structured-page-extract.json`](./templates/02-structured-page-extract.json) | Clean markdown and targeted passage extraction ($0.80/1K pages) | `POST /v1/extract` |
-| [`templates/03-subprocessor-ai-stack-enrichment.json`](./templates/03-subprocessor-ai-stack-enrichment.json) | Live SaaS AI and subprocessor stack enrichment from the [live directory of SaaS trust centers](https://specstream.ai/subprocessors) | `POST /v1/web-search`, `POST /v1/extract`, `GET /v1/data/lists/rows` |
-| [`templates/04-batch-search-and-cse-dropin.json`](./templates/04-batch-search-and-cse-dropin.json) | Multi-query batch enrichment and drop-in endpoints for Google CSE, Exa, Tavily, Firecrawl, Serper, and Apify | `POST /v1/web-search/batch`, `GET /customsearch/v1` |
-| [`templates/05-exclusive-signal-feeds.json`](./templates/05-exclusive-signal-feeds.json) | Exclusive live datasets Clay and BuiltWith lack (Subprocessor diffs, SEC Form D, Building Permits, Ecommerce Stores, H-1B, OSHA) | `GET /v1/data/lists/rows` and weekly CSV/JSON feeds |
+### 1. Live web search per row: [`01-live-web-search-fast.json`](./templates/01-live-web-search-fast.json)
 
-Quickstart bash examples are in [`examples/clay-http-api-quickstart.sh`](./examples/clay-http-api-quickstart.sh).
+```
+Method:        GET
+Endpoint:      https://api.specstream.ai/v1/web-search
+Query string:  q = {{Company Name}} {{Company Domain}} latest funding round
+               speed = fast
+               num = 5
+Field paths:   data.sources[0].url, data.sources[0].title, data.sources[0].snippet, data.sources[0].published
+```
 
-## Plans and Direct Links
+The search engine first on WideSearch and at 99 on SimpleQA Verified ([benchmarks](https://specstream.ai/benchmarks)), with a median of 937 ms on the fast tier. Add `include_domains=linkedin.com,crunchbase.com` to keep results to those sites. Drop `speed=fast` for the default tier ($5 per 1,000), which adds `data.answer.value` and `data.answer.page`: one direct answer and the page behind it.
 
-* **Free Trial ($2 credit on sign-up, no card):** [specstream.ai/workspace/signup](https://specstream.ai/workspace/signup)
-* **Starter / Pro Pass ($49/mo or $490/yr with 2 months free):** 49,000 fast searches or 61,250 extracted pages, 5,000 ready-list rows/mo, 1,000 RPM. [Monthly Checkout](https://specstream.ai/v1/billing/credit-plans/checkout?plan=starter) | [Annual Checkout](https://specstream.ai/v1/billing/credit-plans/checkout?plan=starter&interval=year)
-* **Growth ($199/mo or $1,990/yr):** 199,000 fast searches, 25,000 ready-list rows/mo, 2,000 RPM. [Monthly Checkout](https://specstream.ai/v1/billing/credit-plans/checkout?plan=growth)
-* **Scale / Agency Pack ($499/mo or $4,990/yr with 2 months free):** 499,000 fast searches or 623,750 extracted pages, 100,000 ready-list rows/mo, 5,000 RPM, 50 members. [Monthly Checkout](https://specstream.ai/v1/billing/credit-plans/checkout?plan=scale) | [Annual Checkout](https://specstream.ai/v1/billing/credit-plans/checkout?plan=scale&interval=year)
-* **Agency Partner Referral Program (30% recurring share for 12 months):** [specstream.ai/pricing](https://specstream.ai/pricing)
+### 2. Pricing, careers or home page as clean Markdown: [`02-website-page-extract.json`](./templates/02-website-page-extract.json)
 
-## More live tools and data
+```
+Method:    POST
+Endpoint:  https://api.specstream.ai/v1/extract
+Body:      {"urls": ["https://{{Company Domain}}/pricing"], "format": "markdown",
+            "query": "plans, prices per seat, enterprise tier", "max_chars": 4000}
+Field paths: data.results[0].status, data.results[0].text, data.results[0].title, data.results[0].emails
+```
 
-* **Google Custom Search migrator:** [specstream.ai/tools/google-cse-migrator](https://specstream.ai/tools/google-cse-migrator), with 15 stack guides at [specstream.ai/migrate/google-cse](https://specstream.ai/migrate/google-cse)
-* **Comparison pages:** [specstream.ai/vs](https://specstream.ai/vs)
-* **Subprocessor directory:** [specstream.ai/subprocessors](https://specstream.ai/subprocessors)
-* **Benchmarks:** [specstream.ai/benchmarks](https://specstream.ai/benchmarks)
+Up to 20 URLs per call. `query` keeps only the passages that answer it, ready for a Clay AI column. A page that is slow or refuses a plain read comes from SpecStream's own dated copy or a real browser read.
+
+### 3. Authority and referring domains: [`03-domain-authority-and-referring-domains.json`](./templates/03-domain-authority-and-referring-domains.json)
+
+```
+Method:    GET
+Endpoint:  https://api.specstream.ai/v1/authority?domains={{Company Domain}}
+Field paths: data.results[0].domain_authority, data.results[0].global_rank, data.results[0].referring_domains
+
+Method:    GET
+Endpoint:  https://api.specstream.ai/v1/backlinks?target={{Company Domain}}&mode=domains&limit=10
+Field paths: data.counts.referring_domains, data.referring_domains[0].domain, data.top_anchors[0].text
+```
+
+Read from SpecStream's own link graph of 223.9 million scored domains, so it answers in well under a second. Tier accounts by real web presence before a rep spends a minute on them.
+
+### 4. SaaS sub-processors with GLEIF LEI: [`04-dora-subprocessors-lei.json`](./templates/04-dora-subprocessors-lei.json)
+
+```
+Method:    GET
+Endpoint:  https://api.specstream.ai/v1/data/dora/subprocessors?domain={{Company Domain}}&format=json
+Field paths: subprocessors_count, provider.provider_lei, provider.ultimate_parent_lei,
+             rows[0].subprocessor_name, rows[0].subprocessor_lei, rows[0].source_url
+```
+
+Rows follow the EU DORA Register of Information templates B_05.01 and B_05.02, with Level 1 LEI and ultimate parent LEI. This route answers at the top level, not under `data`. Schedule the column weekly and compare `subprocessors_count` with last week: a vendor that adds or drops a sub-processor is a reason to write that week. Try one domain free at [specstream.ai/tools/subprocessor-lookup](https://specstream.ai/tools/subprocessor-lookup).
+
+### 5. A cited brief per account: [`05-cited-account-brief.json`](./templates/05-cited-account-brief.json)
+
+```
+Column "Start brief"
+Method:    POST
+Endpoint:  https://api.specstream.ai/v1/research
+Body:      {"input": "Account brief for {{Company Name}} ({{Company Domain}}): what they sell, to whom,
+            pricing, recent funding, leadership changes, hiring, and tools they use. Cite every fact.",
+            "depth": "quick"}
+Field paths: data.id, data.status
+
+Column "Read brief" (run when Brief ID is filled)
+Method:    GET
+Endpoint:  https://api.specstream.ai/v1/research/{{Brief ID}}
+Field paths: data.status, data.report.content, data.report.citations, data.report.sources
+```
+
+A written brief from the live web with the page behind each cited sentence. If `data.status` is not `completed` yet, rerun the second column a minute later.
+
+## Try it from a terminal
+
+```bash
+export SPECSTREAM_API_KEY=your_key
+bash examples/clay-http-api-quickstart.sh acme.com "Acme"
+```
+
+## More
+
+* Clay guide, step by step: [specstream.ai/docs/integrations/clay](https://specstream.ai/docs/integrations/clay)
+* Full API reference for agents: [specstream.ai/agents.md](https://specstream.ai/agents.md)
+* Drop in routes for Exa, Tavily, Serper, SerpApi, Firecrawl and Google Custom Search: change the base address and the key, keep your code.
 
 ## License
 
-MIT License. Copyright (c) 2026 SpecStream SAS. See [`LICENSE`](./LICENSE).
+MIT. Copyright (c) 2026 SpecStream SAS. See [`LICENSE`](./LICENSE).

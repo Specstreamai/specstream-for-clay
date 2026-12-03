@@ -1,0 +1,29 @@
+{
+  "name": "SaaS sub-processors with GLEIF LEI (EU DORA Register of Information)",
+  "price": "$0.05 per lookup; a domain with no tracked list is not charged",
+  "method": "GET",
+  "endpoint": "https://api.specstream.ai/v1/data/dora/subprocessors",
+  "headers": {
+    "Authorization": "Bearer YOUR_SPECSTREAM_API_KEY"
+  },
+  "query_string": {
+    "domain": "{{Company Domain}}",
+    "format": "json"
+  },
+  "field_paths": {
+    "Sub-processor count": "subprocessors_count",
+    "Vendor legal name": "provider.provider_legal_name",
+    "Vendor LEI": "provider.provider_lei",
+    "Ultimate parent LEI": "provider.ultimate_parent_lei",
+    "First sub-processor": "rows[0].subprocessor_name",
+    "Its domain": "rows[0].subprocessor_domain",
+    "Its LEI": "rows[0].subprocessor_lei",
+    "Source page": "rows[0].source_url",
+    "Last verified": "rows[0].last_verified_utc"
+  },
+  "notes": [
+    "This route answers at the top level (rows, provider, subprocessors_count), not under data.",
+    "Rows follow DORA (Regulation (EU) 2024/2956) templates B_05.01 and B_05.02. format=roi_csv returns the same rows as a CSV file.",
+    "Run it on a schedule in Clay and compare Sub-processor count with last week's value: a change is a reason to write to the account that week."
+  ]
+}

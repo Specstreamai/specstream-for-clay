@@ -1,0 +1,30 @@
+{
+  "name": "Clean pricing, careers or home page as Markdown",
+  "price": "$0.80 per 1,000 pages read; a page that gives no text is not charged",
+  "method": "POST",
+  "endpoint": "https://api.specstream.ai/v1/extract",
+  "headers": {
+    "Authorization": "Bearer YOUR_SPECSTREAM_API_KEY",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "urls": [
+      "https://{{Company Domain}}/pricing"
+    ],
+    "format": "markdown",
+    "query": "plans, prices per seat, enterprise tier",
+    "max_chars": 4000
+  },
+  "field_paths": {
+    "Status": "data.results[0].status",
+    "Page text": "data.results[0].text",
+    "Title": "data.results[0].title",
+    "Emails on the page": "data.results[0].emails",
+    "Read from": "data.results[0].read_from"
+  },
+  "notes": [
+    "Send up to 20 URLs per call (home, /pricing, /careers, /about) and map data.results[1], data.results[2] and so on.",
+    "query returns only the passages that match it, sized by max_chars. Remove it for the whole main text.",
+    "status is ok, blocked, not_found, empty, unsupported, invalid_url or failed. A blocked or slow page is served from SpecStream's own dated copy when it holds one."
+  ]
+}

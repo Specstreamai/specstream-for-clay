@@ -1,0 +1,50 @@
+{
+  "name": "Score accounts by web authority and referring domains",
+  "price": "/v1/authority $0.50 per 1,000 calls of 1 to 10 domains ($2 per 1,000 for 11 to 100). /v1/backlinks $4 per 1,000 calls",
+  "columns": [
+    {
+      "column": "Authority",
+      "method": "GET",
+      "endpoint": "https://api.specstream.ai/v1/authority",
+      "headers": {
+        "Authorization": "Bearer YOUR_SPECSTREAM_API_KEY"
+      },
+      "query_string": {
+        "domains": "{{Company Domain}}"
+      },
+      "field_paths": {
+        "Authority score (0 to 100)": "data.results[0].domain_authority",
+        "Global rank": "data.results[0].global_rank",
+        "Referring domains": "data.results[0].referring_domains",
+        "Outbound hosts": "data.results[0].outbound_hosts",
+        "Known to the index": "data.results[0].known"
+      }
+    },
+    {
+      "column": "Top referring domains",
+      "method": "GET",
+      "endpoint": "https://api.specstream.ai/v1/backlinks",
+      "headers": {
+        "Authorization": "Bearer YOUR_SPECSTREAM_API_KEY"
+      },
+      "query_string": {
+        "target": "{{Company Domain}}",
+        "mode": "domains",
+        "direction": "inbound",
+        "limit": "10"
+      },
+      "field_paths": {
+        "Referring domains total": "data.counts.referring_domains",
+        "Referring pages total": "data.counts.referring_pages",
+        "Strongest linking domain": "data.referring_domains[0].domain",
+        "Its authority": "data.referring_domains[0].domain_authority",
+        "Top anchor text": "data.top_anchors[0].text"
+      }
+    }
+  ],
+  "notes": [
+    "Both read SpecStream's own link graph of 223.9 million scored domains. No live crawl, so a call answers in well under a second.",
+    "Put up to 10 domains in one authority call (comma separated) at the same $0.0005 price, and map data.results[n].",
+    "mode=pages lists linking pages instead of domains; direction=outbound lists the hosts a domain links to."
+  ]
+}

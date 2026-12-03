@@ -1,0 +1,42 @@
+{
+  "name": "One cited research brief per account",
+  "price": "$0.10 per quick report ($0.30 standard, $1.00 deep), charged once at delivery",
+  "columns": [
+    {
+      "column": "Start brief",
+      "method": "POST",
+      "endpoint": "https://api.specstream.ai/v1/research",
+      "headers": {
+        "Authorization": "Bearer YOUR_SPECSTREAM_API_KEY",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "input": "Account brief for {{Company Name}} ({{Company Domain}}): what they sell, to whom, pricing, recent funding, leadership changes, hiring, and tools they use. Cite every fact.",
+        "depth": "quick"
+      },
+      "field_paths": {
+        "Brief ID": "data.id",
+        "Status": "data.status"
+      }
+    },
+    {
+      "column": "Read brief",
+      "method": "GET",
+      "endpoint": "https://api.specstream.ai/v1/research/{{Brief ID}}",
+      "headers": {
+        "Authorization": "Bearer YOUR_SPECSTREAM_API_KEY"
+      },
+      "field_paths": {
+        "Status": "data.status",
+        "Brief": "data.report.content",
+        "Cited sentences": "data.report.citations",
+        "Pages read": "data.report.sources"
+      },
+      "run_condition": "Run when Brief ID is not empty. If Status is not completed yet, rerun the column a minute later."
+    }
+  ],
+  "notes": [
+    "The report text carries [1] markers; data.report.citations gives each cited sentence its page, read time and passage.",
+    "input holds up to 15,000 characters, so paste your ICP and the questions your reps ask on a first call."
+  ]
+}
